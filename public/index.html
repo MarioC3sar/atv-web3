@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gerenciamento - Pessoas e Carros</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Sistema de Gerenciamento</h1>
+        <p>Pessoas e Carros</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab-button active" onclick="showTab('pessoas')">
+          Pessoas
+        </button>
+        <button class="tab-button" onclick="showTab('carros')">Carros</button>
+        <button class="tab-button" onclick="showTab('associacoes')">
+          Associações
+        </button>
+      </nav>
+
+      <!-- Tab Pessoas -->
+      <div id="pessoas" class="tab-content active">
+        <div class="section">
+          <h2>Cadastrar Pessoa</h2>
+          <form id="formPessoa" class="form">
+            <input type="hidden" id="pessoaId" />
+            <div class="form-group">
+              <label for="pessoaNome">Nome:</label>
+              <input type="text" id="pessoaNome" required />
+            </div>
+            <div class="form-group">
+              <label for="pessoaEmail">Email:</label>
+              <input type="email" id="pessoaEmail" required />
+            </div>
+            <div class="form-buttons">
+              <button type="submit" id="btnSalvarPessoa">Cadastrar</button>
+              <button
+                type="button"
+                id="btnCancelarPessoa"
+                onclick="cancelarEdicaoPessoa()"
+                style="display: none"
+              >
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Lista de Pessoas</h2>
+          <div class="table-container">
+            <table id="tabelaPessoas">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Carros -->
+      <div id="carros" class="tab-content">
+        <div class="section">
+          <h2>Cadastrar Carro</h2>
+          <form id="formCarro" class="form">
+            <input type="hidden" id="carroId" />
+            <div class="form-group">
+              <label for="carroModelo">Modelo:</label>
+              <input type="text" id="carroModelo" required />
+            </div>
+            <div class="form-group">
+              <label for="carroMarca">Marca:</label>
+              <input type="text" id="carroMarca" required />
+            </div>
+            <div class="form-group">
+              <label for="carroAno">Ano:</label>
+              <input
+                type="number"
+                id="carroAno"
+                min="1900"
+                max="2030"
+                required
+              />
+            </div>
+            <div class="form-buttons">
+              <button type="submit" id="btnSalvarCarro">Cadastrar</button>
+              <button
+                type="button"
+                id="btnCancelarCarro"
+                onclick="cancelarEdicaoCarro()"
+                style="display: none"
+              >
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Lista de Carros</h2>
+          <div class="table-container">
+            <table id="tabelaCarros">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Modelo</th>
+                  <th>Marca</th>
+                  <th>Ano</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Associações -->
+      <div id="associacoes" class="tab-content">
+        <div class="section">
+          <h2>Criar Associação</h2>
+          <form id="formAssociacao" class="form">
+            <div class="form-group">
+              <label for="selectPessoa">Pessoa:</label>
+              <select id="selectPessoa" required>
+                <option value="">Selecione uma pessoa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="selectCarro">Carro:</label>
+              <select id="selectCarro" required>
+                <option value="">Selecione um carro</option>
+              </select>
+            </div>
+            <div class="form-buttons">
+              <button type="submit">Associar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Lista de Associações</h2>
+          <div class="table-container">
+            <table id="tabelaAssociacoes">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Pessoa</th>
+                  <th>Email</th>
+                  <th>Carro</th>
+                  <th>Marca</th>
+                  <th>Ano</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de confirmação -->
+    <div id="modalConfirmacao" class="modal">
+      <div class="modal-content">
+        <h3>Confirmar Exclusão</h3>
+        <p id="mensagemConfirmacao"></p>
+        <div class="modal-buttons">
+          <button id="btnConfirmar" class="btn-danger">Excluir</button>
+          <button id="btnCancelar" onclick="fecharModal()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de mensagem -->
+    <div id="modalMensagem" class="modal">
+      <div class="modal-content">
+        <h3 id="tituloMensagem"></h3>
+        <p id="textoMensagem"></p>
+        <div class="modal-buttons">
+          <button onclick="fecharModalMensagem()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
